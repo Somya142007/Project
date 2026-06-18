@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Clone Ultimate</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+</head>
+
+<body class="bg-gray-100 relative">
+
+<header class="bg-[#131921] text-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-4 p-4">
+    <div class="text-3xl font-bold cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">amazon</div>
+    <div class="flex-1 flex">
+      <input id="searchInput" class="w-full p-2 rounded-l text-black outline-none" placeholder="Search Amazon...">
+      <button id="searchButton" class="bg-yellow-500 text-black px-6 rounded-r font-bold hover:bg-yellow-600 transition-colors">Search</button>
+    </div>
+    <div class="cursor-pointer hover:text-gray-300">Hello, Sign In</div>
+    <div class="cursor-pointer hover:text-gray-300">Returns & Orders</div>
+    <div class="cursor-pointer relative bg-gray-800 px-3 py-1.5 rounded-md hover:bg-gray-700 transition-colors">
+      🛒 Cart <span id="cartCount" class="bg-yellow-500 text-black text-xs font-bold px-2 py-0.5 rounded-full ml-1">0</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bg-[#232F3E] text-white p-3">
+  <div class="max-w-7xl mx-auto flex flex-wrap gap-5">
+    <span class="cursor-pointer hover:underline">Today's Deals</span>
+    <span class="cursor-pointer hover:underline">Best Sellers</span>
+    <span class="cursor-pointer hover:underline">Mobiles</span>
+    <span class="cursor-pointer hover:underline">Electronics</span>
+    <span class="cursor-pointer hover:underline">Fashion</span>
+    <span class="cursor-pointer hover:underline">Home & Kitchen</span>
+    <span class="cursor-pointer hover:underline">Books</span>
+    <span class="cursor-pointer hover:underline">Beauty</span>
+  </div>
+</nav>
+
+<section class="bg-gradient-to-r from-orange-400 to-yellow-300 py-20 text-center">
+  <h1 class="text-6xl font-bold">Amazon</h1>
+  <p class="mt-4 text-xl">Shop millions of products at unbeatable prices.</p>
+  <button id="shopNowBtn" class="mt-6 bg-black text-white px-8 py-3 rounded-lg hover:bg-gray-800 transition-transform active:scale-95 font-bold shadow-md">Shop Now</button>
+</section>
+
+<div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+<main class="max-w-7xl mx-auto p-6">
+
+<section id="dealsSection" class="bg-white rounded-lg shadow p-6 mb-10">
+  <h2 class="text-3xl font-bold mb-4">🔥 Today's Deals</h2>
+  <div class="grid md:grid-cols-4 gap-4">
+    <div class="p-4 border rounded hover:shadow cursor-pointer hover:bg-gray-50 transition-all">💻 Laptop Deals Up To 40% Off</div>
+    <div class="p-4 border rounded hover:shadow cursor-pointer hover:bg-gray-50 transition-all">📱 Mobile Offers</div>
+    <div class="p-4 border rounded hover:shadow cursor-pointer hover:bg-gray-50 transition-all">👗 Fashion Sale</div>
+    <div class="p-4 border rounded hover:shadow cursor-pointer hover:bg-gray-50 transition-all">🏠 Home Essentials</div>
+  </div>
+</section>
+
+<div id="catalogListing">
+  <section id="electronicsSection" class="mb-12 catalog-section">
+    <h2 class="text-3xl font-bold mb-5">Electronics</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600" alt="iPhone 15" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">iPhone 15</h3>
+          <p class="text-yellow-500">★★★★★</p>
+          <p class="font-bold text-2xl text-gray-900">₹79,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600" alt="Samsung Galaxy S24" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Samsung Galaxy S24</h3>
+          <p class="text-yellow-500">★★★★★</p>
+          <p class="font-bold text-2xl text-gray-900">₹69,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Sony Headphones" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Sony Headphones</h3>
+          <p class="text-yellow-500">★★★★☆</p>
+          <p class="font-bold text-2xl text-gray-900">₹8,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Smart Watch" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Smart Watch</h3>
+          <p class="text-yellow-500">★★★★☆</p>
+          <p class="font-bold text-2xl text-gray-900">₹4,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600" alt="Gaming Laptop" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Gaming Laptop</h3>
+          <p class="text-yellow-500">★★★★★</p>
+          <p class="font-bold text-2xl text-gray-900">₹89,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600" alt="Wireless Mouse" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Wireless Mouse</h3>
+          <p class="text-yellow-500">★★★★☆</p>
+          <p class="font-bold text-2xl text-gray-900">₹999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600" alt="MacBook Pro" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">MacBook Pro</h3>
+          <p class="text-yellow-500">★★★★★</p>
+          <p class="font-bold text-2xl text-gray-900">₹1,29,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600" alt="Bluetooth Speaker" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Bluetooth Speaker</h3>
+          <p class="text-yellow-500">★★★★☆</p>
+          <p class="font-bold text-2xl text-gray-900">₹3,499</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600" alt="DSLR Camera" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">DSLR Camera</h3>
+          <p class="text-yellow-500">★★★★★</p>
+          <p class="font-bold text-2xl text-gray-900">₹54,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=600" alt="Android Tablet" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Android Tablet</h3>
+          <p class="text-yellow-500">★★★★☆</p>
+          <p class="font-bold text-2xl text-gray-900">₹24,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="fashionSection" class="mb-12 catalog-section">
+    <h2 class="text-3xl font-bold mb-5">Fashion</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Men's T-Shirt" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Men's T-Shirt</h3>
+          <p class="text-yellow-500">★★★★☆</p>
+          <p class="font-bold text-2xl text-gray-900">₹599</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion Outfit" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Fashion Outfit</h3>
+          <p class="text-yellow-500">★★★★★</p>
+          <p class="font-bold text-2xl text-gray-900">₹1,299</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600" alt="Women's Dress" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Women's Dress</h3>
+          <p class="text-yellow-500">★★★★★</p>
+          <p class="font-bold text-2xl text-gray-900">₹1,999</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600" alt="Casual Wear" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Casual Wear</h3>
+          <p class="text-yellow-500">★★★★☆</p>
+          <p class="font-bold text-2xl text-gray-900">₹2,499</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+
+      <div class="product-card bg-white rounded-lg shadow p-4 flex flex-col justify-between transition-all duration-300">
+        <div>
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600" alt="Stylish Handbag" class="w-full h-56 object-cover rounded-lg mb-3">
+          <h3 class="product-title font-semibold text-gray-800">Stylish Handbag</h3>
+          <p class="text-yellow-500">★★★★★</p>
+          <p class="font-bold text-2xl text-gray-900">₹1,499</p>
+        </div>
+        <button class="add-to-cart-btn bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 w-full py-2 rounded mt-3 font-medium transition-colors">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="bg-white rounded-lg shadow p-8 text-center my-10">
+  <h2 class="text-3xl font-bold mb-2">Join Our Newsletter</h2>
+  <p class="text-gray-600 mb-6">Get exclusive offers and updates directly in your inbox.</p>
+  <div class="flex flex-col md:flex-row gap-3 justify-center">
+    <input type="email" placeholder="Enter your email" class="p-3 border rounded text-black w-full md:w-96 outline-none focus:border-yellow-500">
+    <button class="bg-yellow-400 hover:bg-yellow-500 text-black px-6 py-3 rounded font-bold transition-colors">Subscribe</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="bg-[#131921] text-white py-12">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 px-6">
+    <div>
+      <h3 class="font-bold mb-3">Get To Know Us</h3>
+      <ul class="space-y-2 text-gray-400 text-sm">
+        <li class="hover:text-white cursor-pointer">About Us</li>
+        <li class="hover:text-white cursor-pointer">Careers</li>
+        <li class="hover:text-white cursor-pointer">Press Releases</li>
+        <li class="hover:text-white cursor-pointer">Amazon Science</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold mb-3">Connect With Us</h3>
+      <ul class="space-y-2 text-gray-400 text-sm">
+        <li class="hover:text-white cursor-pointer">Facebook</li>
+        <li class="hover:text-white cursor-pointer">Twitter</li>
+        <li class="hover:text-white cursor-pointer">Instagram</li>
+        <li class="hover:text-white cursor-pointer">YouTube</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold mb-3">Make Money With Us</h3>
+      <ul class="space-y-2 text-gray-400 text-sm">
+        <li class="hover:text-white cursor-pointer">Sell on Amazon</li>
+        <li class="hover:text-white cursor-pointer">Affiliate Program</li>
+        <li class="hover:text-white cursor-pointer">Advertise Products</li>
+        <li class="hover:text-white cursor-pointer">Amazon Pay</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold mb-3">Let Us Help You</h3>
+      <ul class="space-y-2 text-gray-400 text-sm">
+        <li class="hover:text-white cursor-pointer">COVID-19 and Amazon</li>
+        <li class="hover:text-white cursor-pointer">Your Account</li>
+        <li class="hover:text-white cursor-pointer">Returns Centre</li>
+        <li class="hover:text-white cursor-pointer">Help</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTopBtn" class="fixed bottom-6 left-6 bg-gray-800 hover:bg-gray-700 text-white p-3 rounded-full shadow-xl opacity-0 translate-y-10 pointer-events-none transition-all duration-300 z-50 flex items-center justify-center border border-gray-600">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+  </svg>
+</button>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    
+    // 1. ADD TO CART FUNCTIONALITY
+    let currentCartCount = 0;
+    const cartCountEl = document.getElementById('cartCount');
+    const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+    const toastContainer = document.getElementById('toastContainer');
+
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        // Increment global tracker count
+        currentCartCount++;
+        cartCountEl.textContent = currentCartCount;
+
+        // Visual animation bounce behavior on target badge
+        cartCountEl.classList.add('scale-125', 'bg-orange-500');
+        setTimeout(() => {
+          cartCountEl.classList.remove('scale-125', 'bg-orange-500');
+        }, 300);
+
+        // Fetch corresponding localized item details
+        const productCard = e.target.closest('.product-card');
+        const productTitle = productCard.querySelector('.product-title').textContent;
+
+        // Build elegant modern notification snackbar
+        const toast = document.createElement('div');
+        toast.className = 'bg-gray-900 text-white text-sm px-4 py-3 rounded-lg shadow-2xl border-l-4 border-yellow-400 transform translate-x-full transition-transform duration-300 flex items-center gap-2 pointer-events-auto';
+        toast.innerHTML = `
+          <span>🛒</span>
+          <span>Added <strong>${productTitle}</strong> to cart!</span>
+        `;
+        toastContainer.appendChild(toast);
+        
+        // Trigger slide-in entry
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-x-full');
+        });
+
+        // Automated standard clearance slide-out routine
+        setTimeout(() => {
+          toast.classList.add('translate-x-full');
+          toast.addEventListener('transitionend', () => toast.remove());
+        }, 2800);
+      });
+    });
+
+    // 2. SEARCH ENGINE IMPLEMENTATION (DYNAMIC LIVE FILTER)
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
+    const productCards = document.querySelectorAll('.product-card');
+    const sections = document.querySelectorAll('.catalog-section');
+
+    function performProductSearch() {
+      const query = searchInput.value.toLowerCase().trim();
+
+      productCards.forEach(card => {
+        const title = card.querySelector('.product-title').textContent.toLowerCase();
+        if (title.includes(query)) {
+          // Keep showing matching items
+          card.style.display = 'flex';
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        } else {
+          // Hide items that do not match the search string
+          card.style.display = 'none';
+        }
+      });
+
+      // Manage clean layout states by completely collapsing empty sub-sections
+      sections.forEach(section => {
+        const remainingVisibleCards = section.querySelectorAll('.product-card[style*="display: flex"]');
+        if (remainingVisibleCards.length === 0 && query !== '') {
+          section.style.display = 'none';
+        } else {
+          section.style.display = 'block';
+        }
+      });
+    }
+
+    // Attach listeners for instant execution via both text inputs and explicit click behaviors
+    searchButton.addEventListener('click', performProductSearch);
+    searchInput.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') performProductSearch();
+      // Reset layout instantly if field is fully cleared by user
+      if (searchInput.value === '') performProductSearch();
+    });
+
+    // 3. SHOP NOW SMOOTH TRAVEL ANCHOR
+    const shopNowBtn = document.getElementById('shopNowBtn');
+    const dealsSection = document.getElementById('dealsSection');
+
+    shopNowBtn.addEventListener('click', () => {
+      const headerOffset = 90;
+      const elementPosition = dealsSection.getBoundingClientRect().top + window.scrollY;
+      const offsetPosition = elementPosition - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    });
+
+    // 4. SMART VISIBILITY CONTROL BACK TO TOP CONTROLLER
+    const backToTopBtn = document.getElementById('backToTopBtn');
+
+    window.addEventListener('scroll', () => {
+      // Toggle button visibility criteria after passing hero banner line
+      if (window.scrollY > 350) {
+        backToTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+        backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+        backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+  });
+</script>
+</body>
+</html>
